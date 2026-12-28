@@ -63,8 +63,13 @@ class AdminController extends Controller
         if ($r->hasFile('image')) {
             $file = $r->file('image');
             $filename = time().'_'.uniqid().'.'.$file->extension();
-            $file->move(public_path('foto'), $filename);
-            $gambar = '/foto/'.$filename;
+            if (config('filesystems.upload_disk') === 's3') {
+                $path = $file->storeAs('barang', $filename, 's3');
+                $gambar = \Illuminate\Support\Facades\Storage::disk('s3')->url($path);
+            } else {
+                $file->move(public_path('foto'), $filename);
+                $gambar = '/foto/'.$filename;
+            }
         }
 
         $item->fill([

@@ -17,6 +17,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Disk untuk Upload Foto
+    |--------------------------------------------------------------------------
+    | Lokal: 'public' (disimpan ke public/foto). Di Vercel set UPLOAD_DISK=s3
+    | agar upload (bukti & foto barang) masuk ke Supabase Storage.
+    */
+
+    'upload_disk' => env('UPLOAD_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

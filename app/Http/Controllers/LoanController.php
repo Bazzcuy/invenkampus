@@ -191,6 +191,13 @@ class LoanController extends Controller
     private function storeBuktiFoto($file): string
     {
         $filename = time().'_'.uniqid().'.'.$file->extension();
+
+        if (config('filesystems.upload_disk') === 's3') {
+            $path = $file->storeAs('bukti', $filename, 's3');
+
+            return \Illuminate\Support\Facades\Storage::disk('s3')->url($path);
+        }
+
         $file->move(public_path('foto/bukti'), $filename);
 
         return '/foto/bukti/'.$filename;
