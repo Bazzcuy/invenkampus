@@ -1,0 +1,1 @@
+<?php namespace App\Http\Middleware; use Closure;use Illuminate\Http\Request; class EnsureAdmin {public function handle(Request $r,Closure $n){return $r->session()->has('admin_id')?$n($r):redirect()->route('admin.login')->with('error','Silakan login sebagai admin.');}}

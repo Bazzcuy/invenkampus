@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "laravel",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd bazzventaris-main\\laravel\\public && C:/Users/bagas/.config/herd/bin/php.bat -d upload_tmp_dir=../storage/app/tmp_uploads -d max_execution_time=120 -S 127.0.0.1:8277 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"],
+      "port": 8277
+    }
+  ]
+}
